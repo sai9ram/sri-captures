@@ -340,6 +340,19 @@ export default function ServicesPage({ onOpenInquiry }: ServicesPageProps) {
                 time pressure, and who want to get comfortable with the camera before the big day.
               </div>
 
+              <div className="srv-explainer-box" style={{ marginTop: "14px" }}>
+                <h3 className="srv-explainer-heading">Studio Shoots &amp; Shoot Duration</h3>
+                <p className="srv-explainer-text" style={{ marginBottom: "6px" }}>
+                  <strong>Studio Shoots:</strong> Studio shoot charges are based on the selected studio,
+                  starting from <strong>₹15,000/- to ₹1,00,000/-</strong>.
+                </p>
+                <p className="srv-explainer-text">
+                  <strong>Shoot Planning:</strong> Pre-wedding shoots are planned according to your
+                  requirements — some can be completed within <strong>1 Day</strong>, and some take{" "}
+                  <strong>2 Days</strong>.
+                </p>
+              </div>
+
               <div className="srv-card-action">
                 <button
                   className="srv-btn-gold"

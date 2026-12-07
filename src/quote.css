@@ -2111,3 +2111,232 @@
   color: #ffffff;
 }
 
+/* ── Per-Event Schedule, Location, Requirements & Pre-Wedding Info ───────── */
+.quote-event-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(196, 160, 90, 0.14);
+  border: 1px solid rgba(196, 160, 90, 0.38);
+  color: #e2c58a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.quote-prewed-notice {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(196, 160, 90, 0.1);
+  border: 1px solid rgba(196, 160, 90, 0.35);
+  color: #f1eadc;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.quote-prewed-notice__text strong {
+  color: #e5c483;
+}
+
+.quote-prewed-notice__text ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.quote-prewed-notice__text li {
+  margin-bottom: 4px;
+}
+
+.quote-prewed-duration {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(196, 160, 90, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.quote-prewed-duration__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e5c483;
+}
+
+.quote-prewed-duration__pills {
+  display: flex;
+  gap: 8px;
+}
+
+.quote-duration-pill {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(196, 160, 90, 0.45);
+  background: rgba(0, 0, 0, 0.25);
+  color: #f1eadc;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quote-duration-pill:hover {
+  border-color: #c4a05a;
+  background: rgba(196, 160, 90, 0.16);
+}
+
+.quote-duration-pill.is-active {
+  background: #c4a05a;
+  border-color: #c4a05a;
+  color: #181210;
+}
+
+.quote-event-schedule-box {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quote-event-schedule-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.6fr;
+  gap: 12px;
+}
+
+.quote-event-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.quote-event-field label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #c4a05a;
+}
+
+.quote-event-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f7f3eb;
+  font-size: 13px;
+  font-family: inherit;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.quote-event-input:focus {
+  outline: none;
+  border-color: #c4a05a;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.quote-event-input::placeholder {
+  color: rgba(241, 234, 220, 0.42);
+}
+
+/* Quotation Table Event Meta & Payment Terms */
+.quote-table-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #4a3d36;
+  font-weight: 500;
+}
+
+.quote-table-event-req {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #5a1a1c;
+  font-style: italic;
+}
+
+.quote-table-event-note {
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: #7a6242;
+}
+
+.quote-payment-terms {
+  margin-top: 18px;
+  padding: 18px 22px;
+  border-radius: 8px;
+  background: #faf6ee;
+  border: 1px solid #d4b47c;
+}
+
+.quote-payment-terms__header {
+  margin-bottom: 12px;
+}
+
+.quote-payment-terms__eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #5a1a1c;
+  text-transform: uppercase;
+}
+
+.quote-payment-terms__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.quote-payment-term-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #eadcc6;
+}
+
+.quote-payment-term-pct {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a6d3b;
+}
+
+.quote-payment-term-amt {
+  font-size: 16px;
+  font-weight: 800;
+  color: #5a1a1c;
+}
+
+.quote-payment-term-desc {
+  font-size: 12px;
+  color: #4a3d36;
+}
+
+@media (max-width: 720px) {
+  .quote-event-schedule-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-payment-terms__grid {
+    grid-template-columns: 1fr;
+  }
+}
+

@@ -134,6 +134,14 @@ export interface WeddingEvent {
   services: ServiceOption[];
 }
 
+export interface EventScheduleDetails {
+  date: string;
+  time: string;
+  location: string;
+  requirements: string;
+  duration?: string;
+}
+
 /* ── Centralized Pricing & Event Configuration ───────────────────── */
 export const WEDDING_EVENTS: WeddingEvent[] = [
   {
@@ -327,6 +335,7 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
   const [selectedStyles, setSelectedStyles] = useState<string[]>(["candid"]);
   const [selectedServices, setSelectedServices] = useState<Record<string, boolean>>({});
   const [selectedAddons, setSelectedAddons] = useState<Record<string, boolean>>({});
+  const [eventDetails, setEventDetails] = useState<Record<string, EventScheduleDetails>>({});
   const [expandedEvents, setExpandedEvents] = useState<Record<string, boolean>>({
     engagement: true,
     grand_wedding: true,
@@ -393,11 +402,33 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
     }));
   };
 
+  // Update per-event date, time, location, requirements, or duration
+  const updateEventDetail = (
+    eventId: string,
+    field: keyof EventScheduleDetails,
+    value: string
+  ) => {
+    setEventDetails((prev) => ({
+      ...prev,
+      [eventId]: {
+        date: prev[eventId]?.date || "",
+        time: prev[eventId]?.time || "",
+        location: prev[eventId]?.location || "",
+        requirements: prev[eventId]?.requirements || "",
+        duration: prev[eventId]?.duration || "",
+        [field]: value,
+      },
+    }));
+  };
+
   // Calculate live itemized selections and total
   const { itemizedByEvent, selectedAddonsList, estimatedTotal, totalItemsCount } = useMemo(() => {
     let total = 0;
     let count = 0;
-    const itemsMap: Record<string, { eventName: string; services: ServiceOption[] }> = {};
+    const itemsMap: Record<
+      string,
+      { eventName: string; services: ServiceOption[]; details?: EventScheduleDetails }
+    > = {};
 
     WEDDING_EVENTS.forEach((event) => {
       const chosenServices: ServiceOption[] = [];
@@ -412,6 +443,7 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
         itemsMap[event.id] = {
           eventName: event.name,
           services: chosenServices,
+          details: eventDetails[event.id],
         };
       }
     });
@@ -431,7 +463,7 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
       estimatedTotal: total,
       totalItemsCount: count,
     };
-  }, [selectedServices, selectedAddons]);
+  }, [selectedServices, selectedAddons, eventDetails]);
 
   // Form submission / Quote Generation
   // Form submission / Quote Generation & Google CRM Lead Capture
@@ -467,6 +499,11 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
       selectedStyles: selectedStyles.map(getStyleLabel),
       events: Object.values(itemizedByEvent).map((g) => ({
         eventName: g.eventName,
+        date: g.details?.date || undefined,
+        time: g.details?.time || undefined,
+        location: g.details?.location?.trim() || undefined,
+        requirements: g.details?.requirements?.trim() || undefined,
+        duration: g.details?.duration || undefined,
         services: g.services.map((s) => ({ name: s.name, price: s.price })),
       })),
       addons: selectedAddonsList.map((a) => ({ name: a.name, price: a.price })),
@@ -497,12 +534,32 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
       return;
     }
 
-    const itemsRows = Object.values(itemizedByEvent)
-      .map(
-        (group) => `
+    const itemsRows = Object.entries(itemizedByEvent)
+      .map(([evtId, group]) => {
+        const metaParts: string[] = [];
+        if (group.details?.date) metaParts.push(`📅 ${group.details.date}`);
+        if (group.details?.time) metaParts.push(`🕒 ${group.details.time}`);
+        if (group.details?.location?.trim()) metaParts.push(`📍 ${group.details.location.trim()}`);
+        if (group.details?.duration) metaParts.push(`⏱ ${group.details.duration}`);
+        const metaHtml =
+          metaParts.length > 0
+            ? `<div style="font-family:'Manrope',sans-serif;font-size:11.5px;font-weight:500;color:#4a3d36;margin-top:4px;">${metaParts.join(" &nbsp;&bull;&nbsp; ")}</div>`
+            : "";
+        const reqHtml = group.details?.requirements?.trim()
+          ? `<div style="font-family:'Manrope',sans-serif;font-size:11.5px;font-weight:500;color:#5a1a1c;margin-top:3px;font-style:italic;">Requirements: ${group.details.requirements.trim()}</div>`
+          : "";
+        const preWedNoteHtml =
+          evtId === "pre_wedding"
+            ? `<div style="font-family:'Manrope',sans-serif;font-size:11px;color:#7a6242;margin-top:4px;">Note: Studio shoots are billed additionally based on studio selection (₹15,000/- to ₹1,00,000/-). Planned for 1 Day or 2 Days based on requirements.</div>`
+            : "";
+
+        return `
         <tr style="background:#faf6ee;border-top:1.5px solid #c4a05a;">
           <td colspan="2" style="padding:10px 18px;font-family:'Cormorant Garamond',serif;font-weight:700;color:#5a1a1c;font-size:16px;letter-spacing:0.04em;">
             ✦ ${group.eventName.toUpperCase()} <span style="font-family:'Manrope',sans-serif;font-size:11px;font-weight:500;color:#8a6d3b;margin-left:8px;">(8-Hour Comprehensive Coverage)</span>
+            ${metaHtml}
+            ${reqHtml}
+            ${preWedNoteHtml}
           </td>
         </tr>
         ${group.services
@@ -518,8 +575,8 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
           </tr>`
           )
           .join("")}
-      `
-      )
+      `;
+      })
       .join("");
 
     const addonRows =
@@ -786,6 +843,26 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
               <div class="total-figure">${formatINR(estimatedTotal)}</div>
             </div>
 
+            <div style="background:#faf6ee;border:1px solid #d4b47c;border-radius:6px;padding:16px 20px;margin-bottom:22px;">
+              <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#5a1a1c;text-transform:uppercase;margin-bottom:10px;">
+                PAYMENT TERMS
+              </div>
+              <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#2c2420;">
+                <div style="flex:1;min-width:160px;">
+                  <strong style="color:#5a1a1c;">20% Advance</strong> (${formatINR(Math.round(estimatedTotal * 0.2))})<br/>
+                  <span style="color:#6d5c52;font-size:11.5px;">Once upon booking confirmation</span>
+                </div>
+                <div style="flex:1;min-width:160px;">
+                  <strong style="color:#5a1a1c;">60% Payment</strong> (${formatINR(Math.round(estimatedTotal * 0.6))})<br/>
+                  <span style="color:#6d5c52;font-size:11.5px;">Day before the wedding</span>
+                </div>
+                <div style="flex:1;min-width:160px;">
+                  <strong style="color:#5a1a1c;">20% Final Balance</strong> (${formatINR(estimatedTotal - Math.round(estimatedTotal * 0.2) - Math.round(estimatedTotal * 0.6))})<br/>
+                  <span style="color:#6d5c52;font-size:11.5px;">Before final deliveries</span>
+                </div>
+              </div>
+            </div>
+
             <div class="footer-strip">
               <p><strong>SRI CAPTURES</strong> &bull; Phone: +91 81424 90545 &bull; Email: sricapture929@gmail.com</p>
               <p style="font-size:10px;margin-top:4px;opacity:0.85;">Crafted with Love by <a href="https://www.theupliv.com" target="_blank" rel="noopener noreferrer" style="color:#5a1a1c;font-weight:700;text-decoration:underline;">UPliv</a></p>
@@ -813,6 +890,11 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
       selectedStyles: selectedStyles.map(getStyleLabel),
       events: Object.values(itemizedByEvent).map((g) => ({
         eventName: g.eventName,
+        date: g.details?.date || undefined,
+        time: g.details?.time || undefined,
+        location: g.details?.location?.trim() || undefined,
+        requirements: g.details?.requirements?.trim() || undefined,
+        duration: g.details?.duration || undefined,
         services: g.services.map((s) => ({ name: s.name, price: s.price })),
       })),
       addons: selectedAddonsList.map((a) => ({ name: a.name, price: a.price })),
@@ -1097,6 +1179,11 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
                           </div>
 
                           <div className="quote-event-card__meta">
+                            {eventDetails[event.id]?.date && (
+                              <span className="quote-event-date-pill">
+                                📅 {eventDetails[event.id].date}
+                              </span>
+                            )}
                             {selectedCount > 0 && (
                               <span className="quote-selected-pill">
                                 {selectedCount} service{selectedCount > 1 ? "s" : ""} selected
@@ -1108,9 +1195,106 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
                           </div>
                         </div>
 
-                        {/* Collapsible Services Grid */}
+                        {/* Collapsible Services Grid + Per-Event Schedule & Requirements */}
                         {isExpanded && (
                           <div className="quote-event-card__body">
+                            {event.id === "pre_wedding" && (
+                              <div className="quote-prewed-notice">
+                                <div className="quote-prewed-notice__text">
+                                  <strong>Pre-Wedding Shoot Planning &amp; Studio Charges:</strong>
+                                  <ul>
+                                    <li>
+                                      <strong>Studio Shoots:</strong> Cost is based on the selected studio, starting from <strong>₹15,000/- to ₹1,00,000/-</strong>.
+                                    </li>
+                                    <li>
+                                      <strong>Shoot Duration:</strong> Planned based on your requirements — some shoots are completed within <strong>1 Day</strong> and some take <strong>2 Days</strong>.
+                                    </li>
+                                  </ul>
+                                </div>
+                                <div className="quote-prewed-duration">
+                                  <span className="quote-prewed-duration__label">Preferred Shoot Duration:</span>
+                                  <div className="quote-prewed-duration__pills">
+                                    {["1 Day", "2 Days"].map((dur) => {
+                                      const activeDur = eventDetails[event.id]?.duration === dur;
+                                      return (
+                                        <button
+                                          key={dur}
+                                          type="button"
+                                          className={`quote-duration-pill ${activeDur ? "is-active" : ""}`}
+                                          onClick={() =>
+                                            updateEventDetail(
+                                              event.id,
+                                              "duration",
+                                              activeDur ? "" : dur
+                                            )
+                                          }
+                                        >
+                                          {dur}
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+
+                            <div className="quote-event-schedule-box">
+                              <div className="quote-event-schedule-grid">
+                                <div className="quote-event-field">
+                                  <label htmlFor={`evt-date-${event.id}`}>Event Date</label>
+                                  <input
+                                    id={`evt-date-${event.id}`}
+                                    type="date"
+                                    className="quote-event-input"
+                                    value={eventDetails[event.id]?.date || ""}
+                                    onChange={(e) =>
+                                      updateEventDetail(event.id, "date", e.target.value)
+                                    }
+                                  />
+                                </div>
+                                <div className="quote-event-field">
+                                  <label htmlFor={`evt-time-${event.id}`}>Time</label>
+                                  <input
+                                    id={`evt-time-${event.id}`}
+                                    type="time"
+                                    className="quote-event-input"
+                                    value={eventDetails[event.id]?.time || ""}
+                                    onChange={(e) =>
+                                      updateEventDetail(event.id, "time", e.target.value)
+                                    }
+                                  />
+                                </div>
+                                <div className="quote-event-field quote-event-field--location">
+                                  <label htmlFor={`evt-loc-${event.id}`}>Location / Venue</label>
+                                  <input
+                                    id={`evt-loc-${event.id}`}
+                                    type="text"
+                                    className="quote-event-input"
+                                    placeholder="e.g., Convention Hall, City"
+                                    value={eventDetails[event.id]?.location || ""}
+                                    onChange={(e) =>
+                                      updateEventDetail(event.id, "location", e.target.value)
+                                    }
+                                  />
+                                </div>
+                              </div>
+                              <div className="quote-event-field quote-event-field--req">
+                                <label htmlFor={`evt-req-${event.id}`}>
+                                  Particular Requirements for {event.name} (Optional)
+                                </label>
+                                <input
+                                  id={`evt-req-${event.id}`}
+                                  type="text"
+                                  className="quote-event-input"
+                                  placeholder="e.g., Need extra candid photographer, outdoor setup, specific ritual timings..."
+                                  value={eventDetails[event.id]?.requirements || ""}
+                                  onChange={(e) =>
+                                    updateEventDetail(event.id, "requirements", e.target.value)
+                                  }
+                                />
+                              </div>
+                            </div>
+
                             <div className="quote-services-grid">
                               {event.services.map((srv) => {
                                 const isChecked = !!selectedServices[srv.id];
@@ -1568,6 +1752,35 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
                                     </span>
                                     <span className="quote-event-row-badge">8-Hour Comprehensive Coverage</span>
                                   </div>
+                                  {(group.details?.date ||
+                                    group.details?.time ||
+                                    group.details?.location?.trim() ||
+                                    group.details?.duration) && (
+                                    <div className="quote-table-event-meta">
+                                      {group.details?.date && (
+                                        <span>📅 {group.details.date}</span>
+                                      )}
+                                      {group.details?.time && (
+                                        <span>🕒 {group.details.time}</span>
+                                      )}
+                                      {group.details?.location?.trim() && (
+                                        <span>📍 {group.details.location.trim()}</span>
+                                      )}
+                                      {group.details?.duration && (
+                                        <span>⏱ {group.details.duration}</span>
+                                      )}
+                                    </div>
+                                  )}
+                                  {group.details?.requirements?.trim() && (
+                                    <div className="quote-table-event-req">
+                                      <strong>Requirements:</strong> {group.details.requirements.trim()}
+                                    </div>
+                                  )}
+                                  {evtId === "pre_wedding" && (
+                                    <div className="quote-table-event-note">
+                                      Studio shoots are billed additionally based on studio selection (₹15,000/- to ₹1,00,000/-). Planned for 1 Day or 2 Days based on requirements.
+                                    </div>
+                                  )}
                                 </td>
                               </tr>
                               {group.services.map((srv) => (
@@ -1621,6 +1834,46 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
                       </div>
                       <div className="quote-total-panel__figure">
                         {formatINR(estimatedTotal)}
+                      </div>
+                    </div>
+
+                    {/* Payment Terms Panel */}
+                    <div className="quote-payment-terms">
+                      <div className="quote-payment-terms__header">
+                        <span className="quote-payment-terms__eyebrow">PAYMENT TERMS</span>
+                      </div>
+                      <div className="quote-payment-terms__grid">
+                        <div className="quote-payment-term-item">
+                          <span className="quote-payment-term-pct">20% Advance</span>
+                          <strong className="quote-payment-term-amt">
+                            {formatINR(Math.round(estimatedTotal * 0.2))}
+                          </strong>
+                          <span className="quote-payment-term-desc">
+                            Once upon the booking confirmation
+                          </span>
+                        </div>
+                        <div className="quote-payment-term-item">
+                          <span className="quote-payment-term-pct">60% Payment</span>
+                          <strong className="quote-payment-term-amt">
+                            {formatINR(Math.round(estimatedTotal * 0.6))}
+                          </strong>
+                          <span className="quote-payment-term-desc">
+                            Day before the wedding
+                          </span>
+                        </div>
+                        <div className="quote-payment-term-item">
+                          <span className="quote-payment-term-pct">20% Final Balance</span>
+                          <strong className="quote-payment-term-amt">
+                            {formatINR(
+                              estimatedTotal -
+                                Math.round(estimatedTotal * 0.2) -
+                                Math.round(estimatedTotal * 0.6)
+                            )}
+                          </strong>
+                          <span className="quote-payment-term-desc">
+                            Before final deliveries
+                          </span>
+                        </div>
                       </div>
                     </div>
 

@@ -16,6 +16,11 @@ export interface LeadItemizedService {
 
 export interface LeadEventGroup {
   eventName: string;
+  date?: string;
+  time?: string;
+  location?: string;
+  requirements?: string;
+  duration?: string;
   services: LeadItemizedService[];
 }
 
@@ -83,13 +88,34 @@ export function sanitizePhone(phone: string): string {
 export function buildQuotationMessage(lead: LeadPayload, forCustomer = false): string {
   const eventsList = lead.events.length > 0
     ? lead.events
-        .map((evt) => `  • *${evt.eventName}*:\n    ${evt.services.map((s) => s.name + " (" + formatINR(s.price) + ")").join(", ")}`)
+        .map((evt) => {
+          const metaParts: string[] = [];
+          if (evt.date) metaParts.push(`📅 ${evt.date}`);
+          if (evt.time) metaParts.push(`🕒 ${evt.time}`);
+          if (evt.location) metaParts.push(`📍 ${evt.location}`);
+          if (evt.duration) metaParts.push(`⏱ ${evt.duration}`);
+          const metaLine = metaParts.length > 0 ? `\n    ${metaParts.join(" | ")}` : "";
+          const reqLine = evt.requirements ? `\n    📝 Req: ${evt.requirements}` : "";
+          const srvLine = `\n    ${evt.services.map((s) => s.name + " (" + formatINR(s.price) + ")").join(", ")}`;
+          return `  • *${evt.eventName}*:${metaLine}${reqLine}${srvLine}`;
+        })
         .join("\n")
     : "  • Custom Package Discussion";
 
   const addonsList = lead.addons && lead.addons.length > 0
     ? `\n*Add-ons:*\n` + lead.addons.map((a) => `  • ${a.name} (${formatINR(a.price)})`).join("\n")
     : "";
+
+  const adv20 = Math.round(lead.estimatedTotal * 0.2);
+  const pre60 = Math.round(lead.estimatedTotal * 0.6);
+  const fin20 = lead.estimatedTotal - adv20 - pre60;
+  const paymentTermsBlock =
+    lead.estimatedTotal > 0
+      ? `\n\n💳 *Payment Terms:*
+  • 20% Advance (${formatINR(adv20)}) — upon booking confirmation
+  • 60% (${formatINR(pre60)}) — day before the wedding
+  • 20% (${formatINR(fin20)}) — before final deliveries`
+      : "";
 
   if (forCustomer) {
     return `✨ *SRI CAPTURES — WEDDING QUOTATION ESTIMATE* ✨
@@ -107,7 +133,7 @@ Thank you for reaching out to Sri Captures! Here is your requested quotation sum
 ${eventsList}${addonsList}
 
 💰 *ESTIMATED INVESTMENT:* *${formatINR(lead.estimatedTotal)}*
-_(Standard session: 8 hours per ceremony)_
+_(Standard session: 8 hours per ceremony)_${paymentTermsBlock}
 
 Our team will review your dates and connect with you shortly to finalize availability and dates.
 
@@ -131,7 +157,7 @@ Website: ${ADMIN_CONFIG.websiteUrl}`;
 *Events & Coverage Selected:*
 ${eventsList}${addonsList}
 
-💰 *TOTAL ESTIMATE:* *${formatINR(lead.estimatedTotal)}*
+💰 *TOTAL ESTIMATE:* *${formatINR(lead.estimatedTotal)}*${paymentTermsBlock}
 🕒 *Received At:* ${lead.createdAt}
 🌐 *Source:* ${lead.source === "quote_builder" ? "Quote Builder" : "Contact Form"}`;
 }
