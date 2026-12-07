@@ -2118,9 +2118,9 @@
   gap: 5px;
   padding: 4px 10px;
   border-radius: 9999px;
-  background: rgba(196, 160, 90, 0.14);
-  border: 1px solid rgba(196, 160, 90, 0.38);
-  color: #e2c58a;
+  background: var(--q-ivory);
+  border: 1px solid rgba(196, 160, 90, 0.5);
+  color: var(--q-maroon);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -2128,17 +2128,18 @@
 
 .quote-prewed-notice {
   margin-bottom: 18px;
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: rgba(196, 160, 90, 0.1);
-  border: 1px solid rgba(196, 160, 90, 0.35);
-  color: #f1eadc;
-  font-size: 12.5px;
-  line-height: 1.55;
+  padding: 16px 18px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid rgba(196, 160, 90, 0.45);
+  border-left: 3px solid var(--q-gold);
+  color: var(--q-charcoal);
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .quote-prewed-notice__text strong {
-  color: #e5c483;
+  color: var(--q-maroon);
 }
 
 .quote-prewed-notice__text ul {
@@ -2152,8 +2153,8 @@
 
 .quote-prewed-duration {
   margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(196, 160, 90, 0.22);
+  padding-top: 12px;
+  border-top: 1px solid rgba(196, 160, 90, 0.25);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2166,7 +2167,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #e5c483;
+  color: var(--q-maroon);
 }
 
 .quote-prewed-duration__pills {
@@ -2177,9 +2178,9 @@
 .quote-duration-pill {
   padding: 6px 14px;
   border-radius: 9999px;
-  border: 1px solid rgba(196, 160, 90, 0.45);
-  background: rgba(0, 0, 0, 0.25);
-  color: #f1eadc;
+  border: 1px solid rgba(196, 160, 90, 0.5);
+  background: var(--q-ivory);
+  color: var(--q-charcoal);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -2187,22 +2188,22 @@
 }
 
 .quote-duration-pill:hover {
-  border-color: #c4a05a;
-  background: rgba(196, 160, 90, 0.16);
+  border-color: var(--q-maroon);
+  background: rgba(90, 26, 28, 0.06);
 }
 
 .quote-duration-pill.is-active {
-  background: #c4a05a;
-  border-color: #c4a05a;
-  color: #181210;
+  background: var(--q-maroon);
+  border-color: var(--q-maroon);
+  color: #ffffff;
 }
 
 .quote-event-schedule-box {
   margin-bottom: 18px;
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.26);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 18px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid rgba(196, 160, 90, 0.35);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -2221,34 +2222,36 @@
 }
 
 .quote-event-field label {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #c4a05a;
+  color: var(--q-maroon);
 }
 
 .quote-event-input {
   width: 100%;
   box-sizing: border-box;
-  padding: 9px 12px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
-  color: #f7f3eb;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid rgba(196, 160, 90, 0.4);
+  background: var(--q-ivory);
+  color: var(--q-charcoal);
   font-size: 13px;
-  font-family: inherit;
-  transition: border-color 0.2s, background 0.2s;
+  font-family: "Manrope", sans-serif;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
 }
 
 .quote-event-input:focus {
   outline: none;
-  border-color: #c4a05a;
-  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--q-maroon);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(90, 26, 28, 0.1);
 }
 
 .quote-event-input::placeholder {
-  color: rgba(241, 234, 220, 0.42);
+  color: var(--q-muted);
+  opacity: 0.75;
 }
 
 /* Quotation Table Event Meta & Payment Terms */
