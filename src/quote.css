@@ -2364,11 +2364,11 @@
 /* ── Quote Page Welcoming Hero Section (Full-Bleed Background Image) ────── */
 .quote-welcome-hero {
   position: relative;
-  min-height: 360px;
+  min-height: clamp(460px, 62vh, 620px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 64px 24px 56px;
+  padding: 72px 24px 64px;
   overflow: hidden;
   border-bottom: 1px solid rgba(196, 160, 90, 0.45);
   background: #220b0d;
@@ -2380,7 +2380,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 28%;
+  object-position: center 20%;
   z-index: 0;
 }
 
@@ -2388,10 +2388,10 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    135deg,
-    rgba(24, 10, 11, 0.86) 0%,
-    rgba(68, 18, 21, 0.78) 55%,
-    rgba(18, 12, 10, 0.84) 100%
+    180deg,
+    rgba(18, 8, 9, 0.42) 0%,
+    rgba(45, 12, 15, 0.54) 55%,
+    rgba(18, 10, 10, 0.72) 100%
   );
   z-index: 1;
 }
@@ -2455,8 +2455,8 @@
 
 @media (max-width: 768px) {
   .quote-welcome-hero {
-    min-height: 300px;
-    padding: 44px 16px 38px;
+    min-height: 380px;
+    padding: 52px 16px 46px;
   }
 
   .quote-welcome-hero__title {
