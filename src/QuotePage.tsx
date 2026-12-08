@@ -278,12 +278,11 @@ export const OPTIONAL_SERVICES = [
 ];
 
 const STEPS = [
-  { num: 1, label: "Start" },
-  { num: 2, label: "Style" },
-  { num: 3, label: "Events & Coverage" },
-  { num: 4, label: "Add-ons" },
-  { num: 5, label: "Your Details" },
-  { num: 6, label: "Your Quote" },
+  { num: 1, label: "Style" },
+  { num: 2, label: "Events & Coverage" },
+  { num: 3, label: "Add-ons" },
+  { num: 4, label: "Your Details" },
+  { num: 5, label: "Your Quote" },
 ];
 
 export const formatINR = (val: number): string => {
@@ -498,7 +497,7 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
     setFormErrors({});
     const randomRef = `SRI-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
     setQuoteReference(randomRef);
-    setCurrentStep(6);
+    setCurrentStep(5);
 
     const leadPayload: LeadPayload = {
       ref: randomRef,
@@ -960,6 +959,43 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
 
   return (
     <main className="quote-page" aria-label="SRI CAPTURES - Interactive Wedding Quote Builder">
+      {/* ── WARM WELCOMING HERO SECTION ──────────────────────────── */}
+      <section className="quote-welcome-hero" aria-labelledby="quote-hero-heading">
+        <div className="quote-welcome-hero__inner">
+          <div className="quote-welcome-hero__content">
+            <span className="quote-eyebrow quote-eyebrow--gold">
+              SRI CAPTURES &bull; WELCOME TO YOUR FOREVER STORY
+            </span>
+            <h1 id="quote-hero-heading" className="quote-welcome-hero__title">
+              Every Love Story Deserves to Be <em>Felt Forever.</em>
+            </h1>
+            <p className="quote-welcome-hero__message">
+              Your wedding isn&apos;t just a date on the calendar — it&apos;s a once-in-a-lifetime
+              tapestry of joyful tears, sacred rituals, and quiet glances. We&apos;re truly
+              honoured to walk beside you and craft a personalized photography &amp; cinema
+              collection tailored to your celebration.
+            </p>
+            <div className="quote-welcome-hero__pills">
+              <span><SvgSparkle size={11} /> Transparent Event-Wise Pricing</span>
+              <span><SvgSparkle size={11} /> Candid &amp; Traditional Coverage</span>
+              <span><SvgSparkle size={11} /> Instant Downloadable PDF Quote</span>
+            </div>
+          </div>
+
+          <div className="quote-welcome-hero__visual">
+            <figure className="quote-welcome-hero__frame">
+              <img
+                src={HERO_PHOTO}
+                alt="Indian bride and groom celebrating their wedding day"
+              />
+              <figcaption className="quote-welcome-hero__caption">
+                HONEST EMOTIONS &bull; TIMELESS FRAMES
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       {/* ── STEP PROGRESS BAR ─────────────────────────────────────── */}
       <nav className="quote-progress" aria-label="Quotation steps progress">
         <div className="quote-progress__inner">
@@ -975,11 +1011,11 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
                 }`}
                 onClick={() => {
                   // Only allow jumping back or to reachable step
-                  if (step.num < currentStep || (step.num <= 5 && currentStep <= 5)) {
+                  if (step.num < currentStep || (step.num <= 4 && currentStep <= 4)) {
                     setCurrentStep(step.num);
                   }
                 }}
-                disabled={step.num > currentStep && currentStep === 6}
+                disabled={step.num > currentStep && currentStep === 5}
                 aria-current={isActive ? "step" : undefined}
               >
                 <span className="quote-progress__dot">
@@ -997,73 +1033,13 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
           {/* Main Interactive Workflow Area */}
           <div className="quote-main">
             {/* ───────────────────────────────────────────────────────────
-                STEP 1 — BEGIN YOUR WEDDING QUOTE
+                STEP 1 — CHOOSE YOUR PHOTOGRAPHY STYLE
                ─────────────────────────────────────────────────────────── */}
             {currentStep === 1 && (
-              <section className="quote-step quote-step--1" aria-labelledby="step1-heading">
-                <div className="quote-hero-card">
-                  <div className="quote-hero-card__content">
-                    <span className="quote-eyebrow">
-                      SRI CAPTURES • YOUR WEDDING, YOUR WAY
-                    </span>
-                    <h1 id="step1-heading" className="quote-headline">
-                      Let's create your<br />
-                      <em>wedding photography collection.</em>
-                    </h1>
-                    <p className="quote-subhead">
-                      Choose the moments you want us to capture, build your coverage,
-                      and receive an estimated quotation tailored to your celebration.
-                    </p>
-
-                    <div className="quote-hero-features">
-                      <div className="quote-hero-feat">
-                        <span className="quote-feat-icon"><SvgSparkle size={12} /></span>
-                        <span>Transparent, exact event-wise pricing</span>
-                      </div>
-                      <div className="quote-hero-feat">
-                        <span className="quote-feat-icon"><SvgSparkle size={12} /></span>
-                        <span>Full candid &amp; traditional coverage options</span>
-                      </div>
-                      <div className="quote-hero-feat">
-                        <span className="quote-feat-icon"><SvgSparkle size={12} /></span>
-                        <span>Instant itemized PDF quotation</span>
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      className="quote-primary-btn"
-                      onClick={() => setCurrentStep(2)}
-                    >
-                      <span>START BUILDING MY QUOTE</span>
-                      <SvgArrowRight size={14} />
-                    </button>
-                  </div>
-
-                  <div className="quote-hero-card__visual">
-                    <figure className="quote-hero-frame">
-                      <img
-                        src={HERO_PHOTO}
-                        alt="Indian bride and groom in traditional wedding attire"
-                      />
-                      <div className="quote-hero-frame__border" aria-hidden="true" />
-                      <figcaption className="quote-hero-frame__tag">
-                        HONEST EMOTIONS &bull; TIMELESS FRAMES
-                      </figcaption>
-                    </figure>
-                  </div>
-                </div>
-              </section>
-            )}
-
-            {/* ───────────────────────────────────────────────────────────
-                STEP 2 — CHOOSE YOUR PHOTOGRAPHY STYLE
-               ─────────────────────────────────────────────────────────── */}
-            {currentStep === 2 && (
-              <section className="quote-step quote-step--2" aria-labelledby="step2-heading">
+              <section className="quote-step quote-step--2" aria-labelledby="step1-heading">
                 <div className="quote-step__header">
-                  <span className="quote-eyebrow">STEP 01 OF 05</span>
-                  <h2 id="step2-heading" className="quote-section-title">
+                  <span className="quote-eyebrow">STEP 01 OF 04</span>
+                  <h2 id="step1-heading" className="quote-section-title">
                     What style of photography &amp; video do you want?
                   </h2>
                   <p className="quote-section-desc">
@@ -1115,19 +1091,11 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
                   })}
                 </div>
 
-                <div className="quote-nav-actions">
-                  <button
-                    type="button"
-                    className="quote-back-btn"
-                    onClick={() => setCurrentStep(1)}
-                  >
-                    <SvgArrowLeft size={14} />
-                    <span>BACK</span>
-                  </button>
+                <div className="quote-nav-actions" style={{ justifyContent: "flex-end" }}>
                   <button
                     type="button"
                     className="quote-primary-btn"
-                    onClick={() => setCurrentStep(3)}
+                    onClick={() => setCurrentStep(2)}
                   >
                     <span>CONTINUE TO EVENTS</span>
                     <SvgArrowRight size={14} />
@@ -1137,13 +1105,13 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
             )}
 
             {/* ───────────────────────────────────────────────────────────
-                STEP 3 — SELECT YOUR WEDDING EVENTS AND COVERAGE
+                STEP 2 — SELECT YOUR WEDDING EVENTS AND COVERAGE
                ─────────────────────────────────────────────────────────── */}
-            {currentStep === 3 && (
-              <section className="quote-step quote-step--3" aria-labelledby="step3-heading">
+            {currentStep === 2 && (
+              <section className="quote-step quote-step--3" aria-labelledby="step2-heading">
                 <div className="quote-step__header">
-                  <span className="quote-eyebrow">STEP 02 OF 05</span>
-                  <h2 id="step3-heading" className="quote-section-title">
+                  <span className="quote-eyebrow">STEP 02 OF 04</span>
+                  <h2 id="step2-heading" className="quote-section-title">
                     Choose the moments you want us to capture.
                   </h2>
                   <p className="quote-section-desc">
@@ -1355,7 +1323,7 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
                   <button
                     type="button"
                     className="quote-back-btn"
-                    onClick={() => setCurrentStep(2)}
+                    onClick={() => setCurrentStep(1)}
                   >
                     <SvgArrowLeft size={14} />
                     <span>BACK</span>
@@ -1363,7 +1331,7 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
                   <button
                     type="button"
                     className="quote-primary-btn"
-                    onClick={() => setCurrentStep(4)}
+                    onClick={() => setCurrentStep(3)}
                   >
                     <span>CONTINUE TO ADD-ONS</span>
                     <SvgArrowRight size={14} />
@@ -1373,13 +1341,13 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
             )}
 
             {/* ───────────────────────────────────────────────────────────
-                STEP 4 — ADD OPTIONAL SERVICES
+                STEP 3 — ADD OPTIONAL SERVICES
                ─────────────────────────────────────────────────────────── */}
-            {currentStep === 4 && (
-              <section className="quote-step quote-step--4" aria-labelledby="step4-heading">
+            {currentStep === 3 && (
+              <section className="quote-step quote-step--4" aria-labelledby="step3-heading">
                 <div className="quote-step__header">
-                  <span className="quote-eyebrow">STEP 03 OF 05</span>
-                  <h2 id="step4-heading" className="quote-section-title">
+                  <span className="quote-eyebrow">STEP 03 OF 04</span>
+                  <h2 id="step3-heading" className="quote-section-title">
                     Add a little more to your celebration.
                   </h2>
                   <p className="quote-section-desc">
@@ -1440,7 +1408,7 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
                   <button
                     type="button"
                     className="quote-back-btn"
-                    onClick={() => setCurrentStep(3)}
+                    onClick={() => setCurrentStep(2)}
                   >
                     <SvgArrowLeft size={14} />
                     <span>BACK</span>
@@ -1448,7 +1416,7 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
                   <button
                     type="button"
                     className="quote-primary-btn"
-                    onClick={() => setCurrentStep(5)}
+                    onClick={() => setCurrentStep(4)}
                   >
                     <span>REVIEW MY QUOTE</span>
                     <SvgArrowRight size={14} />
@@ -1458,13 +1426,13 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
             )}
 
             {/* ───────────────────────────────────────────────────────────
-                STEP 5 — YOUR DETAILS AND ESTIMATED QUOTE
+                STEP 4 — YOUR DETAILS AND ESTIMATED QUOTE
                ─────────────────────────────────────────────────────────── */}
-            {currentStep === 5 && (
-              <section className="quote-step quote-step--5" aria-labelledby="step5-heading">
+            {currentStep === 4 && (
+              <section className="quote-step quote-step--5" aria-labelledby="step4-heading">
                 <div className="quote-step__header">
-                  <span className="quote-eyebrow">STEP 04 OF 05</span>
-                  <h2 id="step5-heading" className="quote-section-title">
+                  <span className="quote-eyebrow">STEP 04 OF 04</span>
+                  <h2 id="step4-heading" className="quote-section-title">
                     We just need a few details to finalize your quote.
                   </h2>
                   <p className="quote-section-desc">
@@ -1596,7 +1564,7 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
                       <button
                         type="button"
                         className="quote-back-btn"
-                        onClick={() => setCurrentStep(4)}
+                        onClick={() => setCurrentStep(3)}
                       >
                         <SvgArrowLeft size={14} />
                         <span>BACK TO ADD-ONS</span>
@@ -1656,7 +1624,7 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
                     <button
                       type="button"
                       className="quote-modify-link"
-                      onClick={() => setCurrentStep(3)}
+                      onClick={() => setCurrentStep(2)}
                     >
                       <SvgPencil size={12} />
                       <span>Change ceremonies or services</span>
@@ -1667,14 +1635,14 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
             )}
 
             {/* ───────────────────────────────────────────────────────────
-                STEP 6 — QUOTE CONFIRMATION & PERSONALIZED QUOTATION
+                STEP 5 — QUOTE CONFIRMATION & PERSONALIZED QUOTATION
                ─────────────────────────────────────────────────────────── */}
-            {currentStep === 6 && (
-              <section className="quote-step quote-step--6" aria-labelledby="step6-heading">
+            {currentStep === 5 && (
+              <section className="quote-step quote-step--6" aria-labelledby="step5-heading">
                 <div className="quote-confirmation-card">
                   <div className="quote-confirmation__header">
                     <span className="quote-eyebrow quote-eyebrow--gold">QUOTATION READY</span>
-                    <h2 id="step6-heading" className="quote-conf-title">
+                    <h2 id="step5-heading" className="quote-conf-title">
                       Thank you for sharing your story with us.
                     </h2>
                     <p className="quote-conf-sub">
@@ -2116,7 +2084,7 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
           </div>
 
           {/* ── STICKY ESTIMATED TOTAL SUMMARY SIDEBAR (DESKTOP) ─── */}
-          {currentStep > 1 && currentStep < 6 && (
+          {currentStep >= 1 && currentStep < 5 && (
             <aside className="quote-sidebar" aria-label="Live quote calculation summary">
               <div className="quote-sticky-card">
                 <div className="quote-sticky-card__header">
@@ -2153,7 +2121,7 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
                 </div>
 
                 <div className="quote-sticky-actions">
-                  {currentStep < 5 ? (
+                  {currentStep < 4 ? (
                     <button
                       type="button"
                       className="quote-sticky-btn"
@@ -2178,7 +2146,7 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
       </div>
 
       {/* ── MOBILE COLLAPSIBLE BOTTOM BAR ───────────────────────── */}
-      {currentStep > 1 && currentStep < 6 && (
+      {currentStep >= 1 && currentStep < 5 && (
         <div className="quote-mobile-bar" aria-label="Mobile estimate summary">
           <div className="quote-mobile-bar__inner">
             <div
@@ -2193,13 +2161,13 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
               type="button"
               className="quote-mobile-bar__action"
               onClick={() => {
-                if (currentStep < 5) setCurrentStep(currentStep + 1);
+                if (currentStep < 4) setCurrentStep(currentStep + 1);
                 else {
                   document.querySelector(".quote-form-card")?.scrollIntoView({ behavior: "smooth" });
                 }
               }}
             >
-              {currentStep < 5 ? "NEXT →" : "FINALIZE"}
+              {currentStep < 4 ? "NEXT →" : "FINALIZE"}
             </button>
           </div>
 
