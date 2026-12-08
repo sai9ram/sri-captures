@@ -959,8 +959,15 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
 
   return (
     <main className="quote-page" aria-label="SRI CAPTURES - Interactive Wedding Quote Builder">
-      {/* ── WARM WELCOMING HERO SECTION ──────────────────────────── */}
+      {/* ── WARM WELCOMING HERO SECTION (FULL-BLEED BG IMAGE) ───── */}
       <section className="quote-welcome-hero" aria-labelledby="quote-hero-heading">
+        <img
+          src={HERO_PHOTO}
+          alt=""
+          className="quote-welcome-hero__bg"
+          aria-hidden="true"
+        />
+        <div className="quote-welcome-hero__overlay" aria-hidden="true" />
         <div className="quote-welcome-hero__inner">
           <div className="quote-welcome-hero__content">
             <span className="quote-eyebrow quote-eyebrow--gold">
@@ -980,18 +987,6 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
               <span><SvgSparkle size={11} /> Candid &amp; Traditional Coverage</span>
               <span><SvgSparkle size={11} /> Instant Downloadable PDF Quote</span>
             </div>
-          </div>
-
-          <div className="quote-welcome-hero__visual">
-            <figure className="quote-welcome-hero__frame">
-              <img
-                src={HERO_PHOTO}
-                alt="Indian bride and groom celebrating their wedding day"
-              />
-              <figcaption className="quote-welcome-hero__caption">
-                HONEST EMOTIONS &bull; TIMELESS FRAMES
-              </figcaption>
-            </figure>
           </div>
         </div>
       </section>
