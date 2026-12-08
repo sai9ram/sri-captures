@@ -223,8 +223,26 @@ export function getSavedLeads(): LeadPayload[] {
 }
 
 /**
+ * Triggers the Vercel Serverless AI WhatsApp Agent (/api/lead-trigger)
+ * so the customer receives an instant automated WhatsApp welcome via Meta Cloud API.
+ */
+export async function triggerWhatsAppAIAgent(lead: LeadPayload): Promise<void> {
+  if (!lead.whatsapp || typeof window === "undefined") return;
+  try {
+    await fetch("/api/lead-trigger", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ lead }),
+    });
+  } catch (err) {
+    console.warn("WhatsApp AI trigger skipped or failed:", err);
+  }
+}
+
+/**
  * Dispatches lead to Google CRM (Google Sheets Webhook / Apps Script Web App)
- * Also triggers automated Email sending from Apps Script to BOTH Admin & Customer.
+ * Also triggers automated Email sending from Apps Script to BOTH Admin & Customer,
+ * and invokes the AI WhatsApp Agent trigger.
  */
 export async function submitLeadToGoogleCRM(lead: LeadPayload): Promise<{
   success: boolean;
@@ -232,6 +250,9 @@ export async function submitLeadToGoogleCRM(lead: LeadPayload): Promise<{
   crmConfigured: boolean;
 }> {
   saveLeadLocally(lead);
+
+  // Fire-and-forget instant WhatsApp AI greeting
+  void triggerWhatsAppAIAgent(lead);
 
   const crmUrl = getGoogleCrmUrl();
 

@@ -157,9 +157,9 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     ],
   },
   {
-    id: "pelli_koduku_haldi",
-    name: "Pelli Koduku & Haldi",
-    subtitle: "Groom Haldi & Auspicious Rituals",
+    id: "pelli_koduku",
+    name: "Pelli Koduku",
+    subtitle: "Groom Auspicious Rituals",
     services: [
       { id: "pkh_trad_photo", name: "Traditional Photo", price: 10000, category: "photo" },
       { id: "pkh_trad_video", name: "Traditional Video", price: 10000, category: "video" },
@@ -168,14 +168,25 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     ],
   },
   {
-    id: "pelli_kuthuru_haldi",
-    name: "Pelli Kuthuru & Haldi",
-    subtitle: "Bride Haldi & Mangala Snanam",
+    id: "pelli_kuthuru",
+    name: "Pelli Kuthuru",
+    subtitle: "Bride Mangala Snanam & Rituals",
     services: [
       { id: "pku_trad_photo", name: "Traditional Photo", price: 10000, category: "photo" },
       { id: "pku_trad_video", name: "Traditional Video", price: 10000, category: "video" },
       { id: "pku_candid_photo", name: "Candid Photo", price: 15000, category: "photo" },
       { id: "pku_candid_video", name: "Candid Video", price: 15000, category: "video" },
+    ],
+  },
+  {
+    id: "haldi",
+    name: "Haldi",
+    subtitle: "Turmeric Ceremony & Joyful Celebrations",
+    services: [
+      { id: "hal_trad_photo", name: "Traditional Photo", price: 10000, category: "photo" },
+      { id: "hal_trad_video", name: "Traditional Video", price: 10000, category: "video" },
+      { id: "hal_candid_photo", name: "Candid Photo", price: 15000, category: "photo" },
+      { id: "hal_candid_video", name: "Candid Video", price: 15000, category: "video" },
     ],
   },
   {
@@ -1171,7 +1182,7 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
                           }}
                         >
                           <div className="quote-event-card__title-grp">
-                            <span className="quote-event-card__num">0{idx + 1}</span>
+                            <span className="quote-event-card__num">{String(idx + 1).padStart(2, "0")}</span>
                             <div>
                               <h3 className="quote-event-card__name">{event.name}</h3>
                               <p className="quote-event-card__subtitle">{event.subtitle}</p>
