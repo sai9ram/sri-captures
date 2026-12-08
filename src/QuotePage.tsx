@@ -97,6 +97,21 @@ const SvgUser = ({ size = 14 }: { size?: number }) => (
   </svg>
 );
 
+const SvgClock = ({ size = 13 }: { size?: number }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/>
+    <polyline points="12 6 12 12 16 14"/>
+  </svg>
+);
+
+const SvgInfo = ({ size = 13 }: { size?: number }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/>
+    <line x1="12" y1="16" x2="12" y2="12"/>
+    <line x1="12" y1="8" x2="12.01" y2="8"/>
+  </svg>
+);
+
 const img = (id: string, w = 1600) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=86`;
 
@@ -547,10 +562,10 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
     const itemsRows = Object.entries(itemizedByEvent)
       .map(([evtId, group]) => {
         const metaParts: string[] = [];
-        if (group.details?.date) metaParts.push(`📅 ${group.details.date}`);
-        if (group.details?.time) metaParts.push(`🕒 ${group.details.time}`);
-        if (group.details?.location?.trim()) metaParts.push(`📍 ${group.details.location.trim()}`);
-        if (group.details?.duration) metaParts.push(`⏱ ${group.details.duration}`);
+        if (group.details?.date) metaParts.push(`Date: ${group.details.date}`);
+        if (group.details?.time) metaParts.push(`Time: ${group.details.time}`);
+        if (group.details?.location?.trim()) metaParts.push(`Location: ${group.details.location.trim()}`);
+        if (group.details?.duration) metaParts.push(`Duration: ${group.details.duration}`);
         const metaHtml =
           metaParts.length > 0
             ? `<div style="font-family:'Manrope',sans-serif;font-size:11.5px;font-weight:500;color:#4a3d36;margin-top:4px;">${metaParts.join(" &nbsp;&bull;&nbsp; ")}</div>`
@@ -1113,7 +1128,7 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
                     Select your ceremonies and add the photography or video coverage you need for each event.
                   </p>
                   <div className="quote-hours-notice">
-                    <span className="quote-hours-icon">ℹ</span>
+                    <span className="quote-hours-icon" style={{ display: "inline-flex", alignItems: "center" }}><SvgInfo size={14} /></span>
                     <strong>Working Hours:</strong> 8 Hours (1 Session per ceremony).
                   </div>
                 </div>
@@ -1155,7 +1170,8 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
                           <div className="quote-event-card__meta">
                             {eventDetails[event.id]?.date && (
                               <span className="quote-event-date-pill">
-                                📅 {eventDetails[event.id].date}
+                                <SvgCalendar size={11} />
+                                <span>{eventDetails[event.id].date}</span>
                               </span>
                             )}
                             {selectedCount > 0 && (
@@ -1732,16 +1748,24 @@ export default function QuotePage({ onNavigateHome }: QuotePageProps) {
                                     group.details?.duration) && (
                                     <div className="quote-table-event-meta">
                                       {group.details?.date && (
-                                        <span>📅 {group.details.date}</span>
+                                        <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                                          <SvgCalendar size={12} /> {group.details.date}
+                                        </span>
                                       )}
                                       {group.details?.time && (
-                                        <span>🕒 {group.details.time}</span>
+                                        <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                                          <SvgClock size={12} /> {group.details.time}
+                                        </span>
                                       )}
                                       {group.details?.location?.trim() && (
-                                        <span>📍 {group.details.location.trim()}</span>
+                                        <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                                          <SvgMapPin size={12} /> {group.details.location.trim()}
+                                        </span>
                                       )}
                                       {group.details?.duration && (
-                                        <span>⏱ {group.details.duration}</span>
+                                        <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                                          <SvgClock size={12} /> {group.details.duration}
+                                        </span>
                                       )}
                                     </div>
                                   )}

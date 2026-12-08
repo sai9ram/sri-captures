@@ -502,7 +502,13 @@ export default function GalleryPage({ onOpenInquiry }: GalleryPageProps) {
                     loading="lazy"
                   />
                   <div className="gal-card__overlay" aria-hidden="true">
-                    <span className="gal-card__zoom-hint">VIEW FRAME ↗</span>
+                    <span className="gal-card__zoom-hint" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                      VIEW FRAME
+                      <svg viewBox="0 0 24 24" width={12} height={12} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <line x1="7" y1="17" x2="17" y2="7" />
+                        <polyline points="7 7 17 7 17 17" />
+                      </svg>
+                    </span>
                   </div>
                 </div>
 
